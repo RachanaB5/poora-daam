@@ -1,0 +1,90 @@
+{
+ "id": "wf_poora_base",
+ "name": "Baseline: one question",
+ "version": 2,
+ "real": [],
+ "blocks": [
+  {
+   "id": "d1",
+   "title": "The farmer's three slips",
+   "after": [],
+   "type": "document",
+   "expected": "one file with a weighing slip, an auction slip and a payment slip for one sale of a crop, in any order",
+   "verify": false,
+   "onMismatch": "stop",
+   "sample": null,
+   "fileName": null,
+   "batch": true,
+   "onError": {
+    "mode": "stop",
+    "retries": 5
+   }
+  },
+  {
+   "id": "q",
+   "title": "One question",
+   "after": [
+    "d1"
+   ],
+   "type": "extract",
+   "doc": "d1",
+   "pages": {
+    "mode": "all",
+    "list": ""
+   },
+   "fields": [
+    {
+     "key": "answer",
+     "kind": "str",
+     "hint": "Compare the weighing slip, the auction slip and the payment slip. Was the farmer paid correctly? Answer PAID IN FULL, SHORT PAID, or LOOK AGAIN if a person has to look. The farmer can be charged only for unloading and weighing. Commission, market fee, charity and samples cannot be charged to the farmer"
+    },
+    {
+     "key": "short",
+     "kind": "num",
+     "hint": "how many rupees the farmer was short paid. 0 if paid in full"
+    },
+    {
+     "key": "why",
+     "kind": "str",
+     "hint": "the reason in one short sentence"
+    }
+   ],
+   "onError": {
+    "mode": "continue",
+    "retries": 5
+   },
+   "when": null
+  },
+  {
+   "id": "k",
+   "title": "Answer",
+   "after": [
+    "q"
+   ],
+   "type": "check",
+   "rules": [
+    {
+     "id": "r42",
+     "label": "Answer",
+     "field": "q.answer",
+     "op": "present",
+     "value": "",
+     "value2": "",
+     "other": "",
+     "severity": "flag"
+    },
+    {
+     "id": "r43",
+     "label": "Short paid by (Rs)",
+     "field": "q.short",
+     "op": "present",
+     "value": "",
+     "value2": "",
+     "other": "",
+     "severity": "flag"
+    }
+   ],
+   "when": null
+  }
+ ]
+}

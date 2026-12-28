@@ -19,6 +19,8 @@ F = dict(
     max=lambda *a: max(flat(a), default=None), min=lambda *a: min(flat(a), default=None), abs=b(lambda x: None if x is None else abs(x)),
     pick=lambda v, m: [x for x, k in zip(v, m) if k], first=lambda v: next((x for x in v if x is not None), None),
     len=b(lambda s: len(str(s or ""))), upper=b(lambda s: None if s is None else str(s).upper()))
+F.update(round=b(lambda x, d=0: None if x is None else float(f"{x + (1e-9 if x > 0 else -1e-9):.{int(d)}f}")),
+         any=lambda *a: any(flat(a)), all=lambda *a: all(flat(a)))
 F["not"] = b(lambda x: not x)
 F["if"] = lambda c, x, y: x if c else y
 TOK = re.compile(r'\s*("(?:[^"])*"|\d+\.\d+|\d+|[A-Za-z_]\w*(?:\[(?:\*|\d+)\]|\.\w+)*|&&|\|\||[<>=!]=|[-+*/()<>,])')
