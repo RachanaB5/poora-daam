@@ -21,7 +21,7 @@ def reading(c):
                amount=p["p_gross"], total_cuts=p["p_cuts"], net_paid=None if k.get("blot") else p["p_net"], changed=False))
     bags = [dict(kind="bag", name=str(i + 1), num=x) for i, x in enumerate(c["bags"])]
     bids = [dict(kind="bid", name=n, num=r + (30 if k.get("struck") and r == c["rate"] else 0)) for n, r in c["bids"]]
-    cuts = [dict(kind="cut", name=n, num=a) for n, a in c["cuts"]]
+    cuts = [dict(kind="text", name=n, num=a) for n, a in c["cuts"]]
     if k.get("pay_unit") == "quintal": env["p"].update(weight=p["p_weight"] / 100, weight_unit="quintal")
     if k.get("rate_unit") == "kg": env["p"].update(rate=p["p_rate"] / 100, rate_unit="kg")
     if k.get("drop") == "a": bids = []; env["w"].update(bid_title=None, bid_lot=None, bid_farmer=None, rate=None, rate_unit=None)
@@ -50,15 +50,17 @@ def check(block, env):
 def decide(env, second=None):
     """second is what the second reading returns. By default it reads the slip correctly."""
     env = copy.deepcopy(env)
-    if check(BLOCKS["c1"], env) != "approve": return LOOK, None
+    first = check(BLOCKS["c1"], env)
+    if env["c1"]["ok"] != "yes": assert first == "review"; return LOOK, None
+    assert first == "approve", first
     if check(BLOCKS["c2"], env) != "approve": return LOOK, None
-    env["s"] = second["s"] if env["c2"]["again"] == "paid" else dict(net_paid=None)
+    env["s"] = second["s"] if env["c2"]["again"] == "paid" else dict(net_paid=None, amount=None, total_cuts=None)
     env["b"] = second["b"] if env["c2"]["again"] == "bags" else dict(rows=[])
     check(BLOCKS["c3"], env)
     return env["c3"]["answer"], env["c3"]["short"]
 
 
-second_of = lambda env: dict(s=dict(net_paid=env["p"]["net_paid"]), b=dict(rows=[dict(kg=x["num"]) for x in env["t"]["rows"] if x["kind"] == "bag"]))
+second_of = lambda env: dict(s={k: env["p"][k] for k in ("net_paid", "amount", "total_cuts")}, b=dict(rows=[dict(kg=x["num"]) for x in env["t"]["rows"] if x["kind"] == "bag"]))
 
 
 if __name__ == "__main__":
@@ -67,6 +69,9 @@ if __name__ == "__main__":
         r = reading(c); got, gap = decide(r, second_of(r)); due = owed(c)[2]
         if got != c["expect"] or (got == SHORT and abs(gap - due) > 0.05): wrong += 1; print("WRONG", c["id"], got, gap, "expected", c["expect"], due)
     print("perfect reading:", len(MAIN + DEV) - wrong, "of", len(MAIN + DEV), "right")
+    empty = dict(s=dict(net_paid=None, amount=None, total_cuts=None), b=dict(rows=[]))
+    for c in MAIN:
+        if c["id"] in ("P16", "P18") and decide(reading(c), empty)[0] != LOOK: wrong += 1; print("WRONG: an empty second reading must go to a person", c["id"])
     accused, tries, where = 0, 0, {}
     for c in MAIN:
         if c["expect"] != FULL: continue

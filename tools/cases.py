@@ -140,6 +140,9 @@ DEV = [
          "Gowda & Sons", "A-013", "03/12/2026", [("K. R. Feeds", 2155), ("Nandi Grains", 2140)], look=dict(drop="a")),
     case("D06", "Last subtraction wrong", SHORT, "Geeta Naik", "Hosur Kere", "Cotton", 7010, [39, 38, 40.5], 1, [U(3, 8), W(3)], "Jai Ginners",
          "M. Puttaswamy", "C-008", "03/12/2026", [("Jai Ginners", 7010), ("Malaprabha Fibres", 6980)], pay_net=7774.45, look=dict(layout="B")),
+    case("D07", "Initial after the name, rate per kg", FULL, "S. Nagesh", "Hosur Kere", "Onion", 1965, [50, 49, 51.5, 50.5], 0.5, [U(4), W(4)],
+         "Deccan Vegetables", "S. B. Angadi", "N-009", "03/12/2026", [("Deccan Vegetables", 1965), ("Fresh Root Supplies", 1930)],
+         pay_farmer="Nagesh S", look=dict(layout="C", rate_unit="kg")),
 ]
 
 

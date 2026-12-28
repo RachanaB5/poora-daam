@@ -14,13 +14,14 @@ def bad(x): return x is None
 num = lambda fn: b(lambda x, y: None if bad(x) or bad(y) else fn(x, y))
 flat = lambda a: [y for x in a for y in (x if isinstance(x, list) else [x]) if y is not None]
 F = dict(
-    has=lambda t, *w: b(lambda s: s is not None and any(k.lower() in str(s).lower() for k in w))(t),
+    has=lambda t, *w: b(lambda s: s is not None and any(k and str(k).lower() in str(s).lower() for k in w))(t),
     count=lambda *a: len(flat(a)), howmany=lambda *a: sum(1 for x in flat(a) if x), sum=lambda *a: sum(flat(a)),
     max=lambda *a: max(flat(a), default=None), min=lambda *a: min(flat(a), default=None), abs=b(lambda x: None if x is None else abs(x)),
     pick=lambda v, m: [x for x, k in zip(v, m) if k], first=lambda v: next((x for x in v if x is not None), None),
     len=b(lambda s: len(str(s or ""))), upper=b(lambda s: None if s is None else str(s).upper()))
 F.update(round=b(lambda x, d=0: None if x is None else float(f"{x + (1e-9 if x > 0 else -1e-9):.{int(d)}f}")),
          any=lambda *a: any(flat(a)), all=lambda *a: all(flat(a)))
+F["mid"] = b(lambda s, i, n: None if s is None else str(s)[int(i) - 1:int(i) - 1 + int(n)])
 F["not"] = b(lambda x: not x)
 F["if"] = lambda c, x, y: x if c else y
 TOK = re.compile(r'\s*("(?:[^"])*"|\d+\.\d+|\d+|[A-Za-z_]\w*(?:\[(?:\*|\d+)\]|\.\w+)*|&&|\|\||[<>=!]=|[-+*/()<>,])')
