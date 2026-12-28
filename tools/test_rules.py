@@ -12,19 +12,21 @@ BLOCKS = {x["id"]: x for x in WORKFLOW["blocks"]}
 
 
 def reading(c):
+    """What Patram would return if it read every slip of this case correctly."""
     p, k = printed(c), c["look"]
     env = dict(
-        w=dict(title="Weighing slip", lot=c["lot"], farmer=c["farmer"], total=p["w_gross"], tare=p["w_tare"], net=p["w_net"], changed=False,
-               bags=[dict(no=i + 1, kg=x) for i, x in enumerate(c["bags"])]),
-        a=dict(title="Auction slip", lot=c["lot"], farmer=c["farmer"], rate=c["rate"], unit="quintal", changed=k.get("struck") == "rate",
-               bids=[dict(bidder=n, rate=r + (30 if k.get("struck") and r == c["rate"] else 0)) for n, r in c["bids"]]),
+        w=dict(title="Weighing slip", lot=c["lot"], farmer=c["farmer"], total=p["w_gross"], tare=p["w_tare"], net=p["w_net"], changed=k.get("struck") == "rate",
+               bid_title="Auction slip", bid_lot=c["lot"], bid_farmer=c["farmer"], rate=c["rate"], rate_unit="quintal"),
         p=dict(title="Payment slip", lot=p["p_lot"], farmer=p["p_farmer"], weight=p["p_weight"], weight_unit="kg", rate=p["p_rate"], rate_unit="quintal",
-               amount=p["p_gross"], total_cuts=p["p_cuts"], net_paid=None if k.get("blot") else p["p_net"], changed=False,
-               cuts=[dict(name=n, rs=a) for n, a in c["cuts"]]))
+               amount=p["p_gross"], total_cuts=p["p_cuts"], net_paid=None if k.get("blot") else p["p_net"], changed=False))
+    bags = [dict(kind="bag", name=str(i + 1), num=x) for i, x in enumerate(c["bags"])]
+    bids = [dict(kind="bid", name=n, num=r + (30 if k.get("struck") and r == c["rate"] else 0)) for n, r in c["bids"]]
+    cuts = [dict(kind="cut", name=n, num=a) for n, a in c["cuts"]]
     if k.get("pay_unit") == "quintal": env["p"].update(weight=p["p_weight"] / 100, weight_unit="quintal")
     if k.get("rate_unit") == "kg": env["p"].update(rate=p["p_rate"] / 100, rate_unit="kg")
-    if k.get("drop") == "a": env["a"] = {x: ([] if x == "bids" else None) for x in env["a"]}
-    if k.get("wrong"): env["p"] = {x: ([] if x == "cuts" else None) for x in env["p"]}
+    if k.get("drop") == "a": bids = []; env["w"].update(bid_title=None, bid_lot=None, bid_farmer=None, rate=None, rate_unit=None)
+    if k.get("wrong"): cuts = []; env["p"] = {x: None for x in env["p"]}
+    env["t"] = dict(rows=bags + bids + cuts)
     return env
 
 
@@ -50,12 +52,13 @@ def decide(env, second=None):
     env = copy.deepcopy(env)
     if check(BLOCKS["c1"], env) != "approve": return LOOK, None
     if check(BLOCKS["c2"], env) != "approve": return LOOK, None
-    env["s"] = copy.deepcopy(second) if env["c2"]["again"] == "yes" else dict(net_paid=None, amount=None, bags=[])
+    env["s"] = second["s"] if env["c2"]["again"] == "paid" else dict(net_paid=None)
+    env["b"] = second["b"] if env["c2"]["again"] == "bags" else dict(rows=[])
     check(BLOCKS["c3"], env)
     return env["c3"]["answer"], env["c3"]["short"]
 
 
-second_of = lambda env: dict(net_paid=env["p"]["net_paid"], amount=env["p"]["amount"], bags=[dict(kg=x["kg"]) for x in env["w"]["bags"] or []])
+second_of = lambda env: dict(s=dict(net_paid=env["p"]["net_paid"]), b=dict(rows=[dict(kg=x["num"]) for x in env["t"]["rows"] if x["kind"] == "bag"]))
 
 
 if __name__ == "__main__":
@@ -68,8 +71,8 @@ if __name__ == "__main__":
     for c in MAIN:
         if c["expect"] != FULL: continue
         base = reading(c)
-        spots = [("w", "total"), ("w", "tare"), ("w", "net"), ("a", "rate"), ("p", "weight"), ("p", "rate"), ("p", "amount"), ("p", "total_cuts"), ("p", "net_paid")]
-        spots += [("w", "bags", i, "kg") for i in range(len(c["bags"]))] + [("p", "cuts", i, "rs") for i in range(len(c["cuts"]))]
+        spots = [("w", k) for k in ("total", "tare", "net", "rate")] + [("p", k) for k in ("weight", "rate", "amount", "total_cuts", "net_paid")]
+        spots += [("t", "rows", i, "num") for i in range(len(base["t"]["rows"]))]
         for s in spots:
             for f in (lambda x: x + 10, lambda x: x - 10, lambda x: x * 10, lambda x: x * 1.09):
                 e = copy.deepcopy(base); t = e[s[0]]

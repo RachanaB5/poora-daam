@@ -39,24 +39,20 @@ def review(id, title, after, instruction, when):
     return dict(id=id, title=title, after=after, type="review", instruction=instruction, editable=True, ports=True, when=when)
 
 
-WEIGH = extract("w", "Read the weighing slip", ["d1"], [
+FIRST = extract("w", "Read the weighing slip and the auction slip", ["d1"], [
     f("title", "str", "the title printed at the top of the weighing slip. Null if no page is a weighing slip"),
     f("lot", "code", "the lot number on the weighing slip"),
     f("farmer", "str", "the farmer's name on the weighing slip"),
     f("total", "num", "on the weighing slip, the total weight of all bags in kg, before empty bags are taken off"),
     f("tare", "num", "on the weighing slip, the total weight of the empty bags in kg. For 8 x 0.5 kg = 4.0 kg the answer is 4.0"),
     f("net", "num", "on the weighing slip, the net weight in kg"),
-    f("changed", "bool", "true only if a value on the weighing slip is struck out or written over by hand"),
-], [dict(key="bags", columns=[f("no", "num", "bag number"), f("kg", "num", "weight of this one bag in kg")])])
-
-AUCTION = extract("a", "Read the auction slip", ["d1"], [
-    f("title", "str", "the title printed at the top of the auction slip, the page that lists the bids. Null if no page is an auction slip"),
-    f("lot", "code", "the lot number on the auction slip"),
-    f("farmer", "str", "the farmer's name on the auction slip"),
+    f("bid_title", "str", "the title printed at the top of the auction slip, the page that lists the bids. Null if no page is an auction slip"),
+    f("bid_lot", "code", "the lot number on the auction slip"),
+    f("bid_farmer", "str", "the farmer's name on the auction slip"),
     f("rate", "num", "the final rate on the auction slip, number only"),
-    f("unit", "str", "what the final rate on the auction slip is for: quintal or kg"),
-    f("changed", "bool", "true only if a value on the auction slip is struck out or written over by hand"),
-], [dict(key="bids", columns=[f("bidder", "str", "bidder on the auction slip"), f("rate", "num", "the bid in rupees")])])
+    f("rate_unit", "str", "what the final rate on the auction slip is for: quintal or kg"),
+    f("changed", "bool", "true only if a value on one of these two slips is struck out or written over by hand"),
+])
 
 PAY = extract("p", "Read the payment slip", ["d1"], [
     f("title", "str", "the title printed at the top of the payment slip, the page that shows what the farmer was paid for the crop. Null if there is no such page. A shop bill is not one"),
@@ -70,62 +66,71 @@ PAY = extract("p", "Read the payment slip", ["d1"], [
     f("total_cuts", "num", "total cuts on the payment slip"),
     f("net_paid", "num", "net paid to farmer. Null if the number is covered, smudged or cannot be read"),
     f("changed", "bool", "true only if a value on the payment slip is struck out or written over by hand"),
-], [dict(key="cuts", columns=[f("name", "str", "the name of this cut as printed. Leave out the total row"), f("rs", "num", "rupees for this cut")])])
+])
+
+ROWS = extract("t", "Read every bag, bid and cut", ["d1"], [], [dict(key="rows", columns=[
+    f("kind", "str", "one word: bag (a bag and its weight, on the weighing slip), bid (a bidder and a bid, on the auction slip) or cut (a cut and its rupees, on the payment slip)"),
+    f("name", "str", "the bag number, the bidder, or the name of the cut as printed"),
+    f("num", "num", "the kg of that bag, the bid, or the rupees of that cut. Leave out totals"),
+])])
 
 have = lambda x: f"count({x})>0"
-BAGS = f"if({have('w.bags[*].kg')},sum(w.bags[*].kg),w.total)"
-ODD = f"howmany(not(has(p.cuts[*].name,{ALLOWED}))&&not(has(p.cuts[*].name,{BANNED})))"
+is_ = lambda k, t="t": f'has({t}.rows[*].kind,"{k}")&&not(has({t}.rows[*].name,"total","empty","net"))'
+num = lambda k, more="", t="t": f"pick({t}.rows[*].num,{is_(k, t)}{more})"
+BAGS = f"if({have(num('bag'))},sum({num('bag')}),w.total)"
+ODD = f"howmany({is_('cut')}&&not(has(t.rows[*].name,{ALLOWED}))&&not(has(t.rows[*].name,{BANNED})))"
 
-SAME = check("c1", "Same sale, and readable", ["w", "a", "p"], [
+SAME = check("c1", "Same sale, and readable", ["w", "p", "t"], [
     rule("There is a weighing slip", field="w.title"),
-    rule("There is an auction slip", field="a.title"),
+    rule("There is an auction slip", field="w.bid_title"),
     rule("There is a payment slip", field="p.title"),
-    rule("The lot on the auction slip is the lot that was weighed", field="a.lot", op="same_as", other="w.lot"),
+    rule("The lot on the auction slip is the lot that was weighed", field="w.bid_lot", op="same_as", other="w.lot"),
     rule("The lot that was paid is the lot that was weighed", field="p.lot", op="same_as", other="w.lot"),
-    rule("The farmer on the auction slip is the farmer on the weighing slip", field="a.farmer", op="name_match", other="w.farmer"),
+    rule("The farmer on the auction slip is the farmer on the weighing slip", field="w.bid_farmer", op="name_match", other="w.farmer"),
     rule("The farmer who was paid is the farmer on the weighing slip", field="p.farmer", op="name_match", other="w.farmer"),
-    rule("Nothing on the weighing slip was changed by hand", field="w.changed", op="equals", value="false"),
-    rule("Nothing on the auction slip was changed by hand", field="a.changed", op="equals", value="false"),
+    rule("Nothing on the weighing or auction slip was changed by hand", field="w.changed", op="equals", value="false"),
     rule("Nothing on the payment slip was changed by hand", field="p.changed", op="equals", value="false"),
     rule("The net weight can be read", field="w.net"),
-    rule("The winning rate can be read", field="a.rate"),
+    rule("The winning rate can be read", field="w.rate"),
     rule("The amount paid can be read", field="p.net_paid"),
 ])
 
 MONEY = check("c2", "Follow the money", ["c1"], [
     rule("Weight the bags add up to, less empty bags (kg)", calc=f"round({BAGS}-if({have('w.tare')},w.tare,0),2)", key="kg"),
     rule("Weight the farmer was paid for (kg)", calc='if(has(p.weight_unit,"quintal","qtl"),p.weight*100,p.weight)', key="paid_kg"),
-    rule("Winning rate (Rs per quintal)", calc='if(has(a.unit,"kg","kilo"),a.rate*100,a.rate)', key="rate"),
+    rule("Winning rate (Rs per quintal)", calc='if(has(w.rate_unit,"kg","kilo"),w.rate*100,w.rate)', key="rate"),
     rule("Rate the farmer was paid (Rs per quintal)", calc='if(has(p.rate_unit,"kg","kilo"),p.rate*100,p.rate)', key="paid_rate"),
-    rule("Cuts the farmer can be charged (Rs)", calc=f"sum(pick(p.cuts[*].rs,has(p.cuts[*].name,{ALLOWED})))", key="fair_cuts"),
-    rule("Cuts only the buyer can be charged, or nobody (Rs)", calc=f"sum(pick(p.cuts[*].rs,has(p.cuts[*].name,{BANNED})))", key="bad_cuts"),
+    rule("Cuts the farmer can be charged (Rs)", calc="sum("+num("cut",f"&&has(t.rows[*].name,{ALLOWED})")+")", key="fair_cuts"),
+    rule("Cuts only the buyer can be charged, or nobody (Rs)", calc="sum("+num("cut",f"&&has(t.rows[*].name,{BANNED})&&not(has(t.rows[*].name,{ALLOWED}))")+")", key="bad_cuts"),
     rule("Bags against the total on the weighing slip (kg)", calc=f"round({BAGS}-w.total,2)", key="g_bags"),
     rule("Total less empty bags, against net weight (kg)", calc=f"round(w.total-if({have('w.tare')},w.tare,0)-w.net,2)", key="g_tare"),
     rule("Weighed, against paid for (kg)", calc="round(w.net-c2.paid_kg,2)", key="g_weight"),
-    rule("Highest bid, against the winning rate (Rs)", calc=f"if({have('a.bids[*].rate')},max(a.bids[*].rate)-a.rate,0)", key="g_bid"),
+    rule("Highest bid, against the winning rate (Rs)", calc=f"if({have(num('bid'))},max({num('bid')})-w.rate,0)", key="g_bid"),
     rule("Winning rate, against the rate paid (Rs per quintal)", calc="round(c2.rate-c2.paid_rate,2)", key="g_rate"),
     rule("Weight times rate, against the amount (Rs)", calc="round(c2.paid_kg*c2.paid_rate/100-p.amount,2)", key="g_amount"),
-    rule("The cuts, against total cuts (Rs)", calc="round(sum(p.cuts[*].rs)-p.total_cuts,2)", key="g_cuts"),
+    rule("The cuts, against total cuts (Rs)", calc=f"round(sum({num('cut')})-p.total_cuts,2)", key="g_cuts"),
     rule("Amount less cuts, against net paid (Rs)", calc="round(p.amount-p.total_cuts-p.net_paid,2)", key="g_net"),
     rule("Farmer should have been paid (Rs)", calc="round(c2.kg*c2.rate/100-c2.fair_cuts,2)", key="due"),
-    rule("Read the numbers a second time", calc='if(abs(c2.g_bags)>0.3||abs(c2.g_net)>1,"yes","no")', key="again"),
+    rule("Read the numbers a second time", calc='if(abs(c2.g_bags)>0.3,"bags",if(abs(c2.g_net)>1,"paid","no"))', key="again"),
 ], when={"block": "c1", "field": "outcome", "op": "equals", "value": "approve"})
 
-AGAIN = extract("s", "Second reading, only when a sum is wrong", ["c2"], [
+AGAIN = extract("s", "Read the amount paid a second time", ["c2"], [
     f("net_paid", "num", "the last amount on the payment slip, what the farmer was paid after cuts"),
-    f("amount", "num", "the amount on the payment slip before cuts"),
-], [dict(key="bags", columns=[f("bag", "num", "bag number on the weighing slip"), f("kg", "num", "weight in kg next to that bag number")])],
-    when={"block": "c2", "field": "again", "op": "equals", "value": "yes"})
+], when={"block": "c2", "field": "again", "op": "equals", "value": "paid"})
+
+BAGS2 = extract("b", "Read the bags a second time", ["c2"], [], [dict(key="rows", columns=[
+    f("bag", "num", "bag number on the weighing slip"), f("kg", "num", "the weight in kg printed next to that bag number")])],
+    when={"block": "c2", "field": "again", "op": "equals", "value": "bags"})
 
 T = dict(g_bags=0.3, g_tare=0.3, g_weight=0.3, g_bid=0.5, g_rate=0.5, g_amount=1, g_cuts=1, g_net=1)
 br = lambda k: f"abs(c2.{k})>{T[k]}"
 # Every number sits in two sums. If it breaks both, Patram probably misread it. If it breaks one, the slip itself is wrong.
 PAIRS = [("g_weight", "g_amount"), ("g_rate", "g_amount"), ("g_amount", "g_net")]
 DOUBT = "||".join([br("g_tare"), br("g_bid"), br("g_cuts")] + [f"({br(a)}&&{br(b)})" for a, b in PAIRS])
-DIFFER = 'c2.again=="yes"&&(abs(s.net_paid-p.net_paid)>1||abs(sum(s.bags[*].kg)-sum(w.bags[*].kg))>0.3)'
+DIFFER = f'if(c2.again=="bags",abs(sum(b.rows[*].kg)-({BAGS}))>0.3||abs(c2.g_net)>1,if(c2.again=="paid",abs(s.net_paid-p.net_paid)>1,abs(c2.g_net)>1))'
 SURE = "howmany(c3.doubt,c3.differ)==0&&c3.odd==0"
 
-ANSWER = check("c3", "The answer", ["c2", "s"], [
+ANSWER = check("c3", "The answer", ["c2", "s", "b"], [
     rule("Does a number break two sums (a likely misread)", calc=DOUBT, op="equals", value="false", key="doubt"),
     rule("Does the second reading differ from the first", calc=DIFFER, op="equals", value="false", key="differ"),
     rule("Cuts that need a voucher or an explanation", calc=ODD, op="at_most", value="0", key="odd"),
@@ -152,7 +157,7 @@ WORKFLOW = dict(id="wf_poora_daam", name="Poora Daam: was the farmer paid in ful
     dict(id="d1", title="The farmer's three slips", after=[], type="document",
          expected="one file with a weighing slip, an auction slip and a payment slip for one sale of a crop, in any order",
          verify=False, onMismatch="stop", sample=None, fileName=None, batch=True, onError={"mode": "stop", "retries": 5}),
-    WEIGH, AUCTION, PAY, SAME, MONEY, AGAIN, ANSWER, CLAIM])
+    FIRST, PAY, ROWS, SAME, MONEY, AGAIN, BAGS2, ANSWER, CLAIM])
 
 BASELINE = dict(id="wf_poora_base", name="Baseline: one question", version=2, real=[], blocks=[
     {**WORKFLOW["blocks"][0]},

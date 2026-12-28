@@ -26,7 +26,7 @@
   },
   {
    "id": "w",
-   "title": "Read the weighing slip",
+   "title": "Read the weighing slip and the auction slip",
    "after": [
     "d1"
    ],
@@ -68,59 +68,17 @@
      "hint": "on the weighing slip, the net weight in kg"
     },
     {
-     "key": "changed",
-     "kind": "bool",
-     "hint": "true only if a value on the weighing slip is struck out or written over by hand"
-    }
-   ],
-   "tables": [
-    {
-     "key": "bags",
-     "columns": [
-      {
-       "key": "no",
-       "kind": "num",
-       "hint": "bag number"
-      },
-      {
-       "key": "kg",
-       "kind": "num",
-       "hint": "weight of this one bag in kg"
-      }
-     ]
-    }
-   ],
-   "onError": {
-    "mode": "continue",
-    "retries": 5
-   },
-   "when": null
-  },
-  {
-   "id": "a",
-   "title": "Read the auction slip",
-   "after": [
-    "d1"
-   ],
-   "type": "extract",
-   "doc": "d1",
-   "pages": {
-    "mode": "all",
-    "list": ""
-   },
-   "fields": [
-    {
-     "key": "title",
+     "key": "bid_title",
      "kind": "str",
      "hint": "the title printed at the top of the auction slip, the page that lists the bids. Null if no page is an auction slip"
     },
     {
-     "key": "lot",
+     "key": "bid_lot",
      "kind": "code",
      "hint": "the lot number on the auction slip"
     },
     {
-     "key": "farmer",
+     "key": "bid_farmer",
      "kind": "str",
      "hint": "the farmer's name on the auction slip"
     },
@@ -130,31 +88,14 @@
      "hint": "the final rate on the auction slip, number only"
     },
     {
-     "key": "unit",
+     "key": "rate_unit",
      "kind": "str",
      "hint": "what the final rate on the auction slip is for: quintal or kg"
     },
     {
      "key": "changed",
      "kind": "bool",
-     "hint": "true only if a value on the auction slip is struck out or written over by hand"
-    }
-   ],
-   "tables": [
-    {
-     "key": "bids",
-     "columns": [
-      {
-       "key": "bidder",
-       "kind": "str",
-       "hint": "bidder on the auction slip"
-      },
-      {
-       "key": "rate",
-       "kind": "num",
-       "hint": "the bid in rupees"
-      }
-     ]
+     "hint": "true only if a value on one of these two slips is struck out or written over by hand"
     }
    ],
    "onError": {
@@ -232,19 +173,43 @@
      "hint": "true only if a value on the payment slip is struck out or written over by hand"
     }
    ],
+   "onError": {
+    "mode": "continue",
+    "retries": 5
+   },
+   "when": null
+  },
+  {
+   "id": "t",
+   "title": "Read every bag, bid and cut",
+   "after": [
+    "d1"
+   ],
+   "type": "extract",
+   "doc": "d1",
+   "pages": {
+    "mode": "all",
+    "list": ""
+   },
+   "fields": [],
    "tables": [
     {
-     "key": "cuts",
+     "key": "rows",
      "columns": [
+      {
+       "key": "kind",
+       "kind": "str",
+       "hint": "one word: bag (a bag and its weight, on the weighing slip), bid (a bidder and a bid, on the auction slip) or cut (a cut and its rupees, on the payment slip)"
+      },
       {
        "key": "name",
        "kind": "str",
-       "hint": "the name of this cut as printed. Leave out the total row"
+       "hint": "the bag number, the bidder, or the name of the cut as printed"
       },
       {
-       "key": "rs",
+       "key": "num",
        "kind": "num",
-       "hint": "rupees for this cut"
+       "hint": "the kg of that bag, the bid, or the rupees of that cut. Leave out totals"
       }
      ]
     }
@@ -260,8 +225,8 @@
    "title": "Same sale, and readable",
    "after": [
     "w",
-    "a",
-    "p"
+    "p",
+    "t"
    ],
    "type": "check",
    "rules": [
@@ -278,7 +243,7 @@
     {
      "id": "r02",
      "label": "There is an auction slip",
-     "field": "a.title",
+     "field": "w.bid_title",
      "op": "present",
      "value": "",
      "value2": "",
@@ -298,7 +263,7 @@
     {
      "id": "r04",
      "label": "The lot on the auction slip is the lot that was weighed",
-     "field": "a.lot",
+     "field": "w.bid_lot",
      "op": "same_as",
      "value": "",
      "value2": "",
@@ -318,7 +283,7 @@
     {
      "id": "r06",
      "label": "The farmer on the auction slip is the farmer on the weighing slip",
-     "field": "a.farmer",
+     "field": "w.bid_farmer",
      "op": "name_match",
      "value": "",
      "value2": "",
@@ -337,7 +302,7 @@
     },
     {
      "id": "r08",
-     "label": "Nothing on the weighing slip was changed by hand",
+     "label": "Nothing on the weighing or auction slip was changed by hand",
      "field": "w.changed",
      "op": "equals",
      "value": "false",
@@ -347,16 +312,6 @@
     },
     {
      "id": "r09",
-     "label": "Nothing on the auction slip was changed by hand",
-     "field": "a.changed",
-     "op": "equals",
-     "value": "false",
-     "value2": "",
-     "other": "",
-     "severity": "flag"
-    },
-    {
-     "id": "r10",
      "label": "Nothing on the payment slip was changed by hand",
      "field": "p.changed",
      "op": "equals",
@@ -366,7 +321,7 @@
      "severity": "flag"
     },
     {
-     "id": "r11",
+     "id": "r10",
      "label": "The net weight can be read",
      "field": "w.net",
      "op": "present",
@@ -376,9 +331,9 @@
      "severity": "flag"
     },
     {
-     "id": "r12",
+     "id": "r11",
      "label": "The winning rate can be read",
-     "field": "a.rate",
+     "field": "w.rate",
      "op": "present",
      "value": "",
      "value2": "",
@@ -386,7 +341,7 @@
      "severity": "flag"
     },
     {
-     "id": "r13",
+     "id": "r12",
      "label": "The amount paid can be read",
      "field": "p.net_paid",
      "op": "present",
@@ -407,7 +362,7 @@
    "type": "check",
    "rules": [
     {
-     "id": "r14",
+     "id": "r13",
      "label": "Weight the bags add up to, less empty bags (kg)",
      "field": "",
      "op": "present",
@@ -415,11 +370,11 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "round(if(count(w.bags[*].kg)>0,sum(w.bags[*].kg),w.total)-if(count(w.tare)>0,w.tare,0),2)",
+     "calc": "round(if(count(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net\"))))>0,sum(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net\")))),w.total)-if(count(w.tare)>0,w.tare,0),2)",
      "key": "kg"
     },
     {
-     "id": "r15",
+     "id": "r14",
      "label": "Weight the farmer was paid for (kg)",
      "field": "",
      "op": "present",
@@ -431,7 +386,7 @@
      "key": "paid_kg"
     },
     {
-     "id": "r16",
+     "id": "r15",
      "label": "Winning rate (Rs per quintal)",
      "field": "",
      "op": "present",
@@ -439,11 +394,11 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "if(has(a.unit,\"kg\",\"kilo\"),a.rate*100,a.rate)",
+     "calc": "if(has(w.rate_unit,\"kg\",\"kilo\"),w.rate*100,w.rate)",
      "key": "rate"
     },
     {
-     "id": "r17",
+     "id": "r16",
      "label": "Rate the farmer was paid (Rs per quintal)",
      "field": "",
      "op": "present",
@@ -455,7 +410,7 @@
      "key": "paid_rate"
     },
     {
-     "id": "r18",
+     "id": "r17",
      "label": "Cuts the farmer can be charged (Rs)",
      "field": "",
      "op": "present",
@@ -463,11 +418,11 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "sum(pick(p.cuts[*].rs,has(p.cuts[*].name,\"unload\",\"weigh\",\"hamali\",\"ಇಳಿಸು\",\"ತೂಕ\",\"ಹಮಾಲಿ\",\"तुलाई\",\"हमाली\")))",
+     "calc": "sum(pick(t.rows[*].num,has(t.rows[*].kind,\"cut\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net\"))&&has(t.rows[*].name,\"unload\",\"weigh\",\"hamali\",\"ಇಳಿಸು\",\"ತೂಕ\",\"ಹಮಾಲಿ\",\"तुलाई\",\"हमाली\")))",
      "key": "fair_cuts"
     },
     {
-     "id": "r19",
+     "id": "r18",
      "label": "Cuts only the buyer can be charged, or nobody (Rs)",
      "field": "",
      "op": "present",
@@ -475,11 +430,11 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "sum(pick(p.cuts[*].rs,has(p.cuts[*].name,\"commission\",\"dalali\",\"adat\",\"aadat\",\"arhat\",\"brokerage\",\"market fee\",\"market cess\",\"mandi fee\",\"mandi tax\",\"dharmada\",\"charity\",\"temple\",\"donation\",\"sample\",\"muddat\",\"ದಲಾಲಿ\",\"ಕಮಿಷನ್\",\"ಧರ್ಮ\",\"दलाली\",\"आढ़त\",\"धर्मादा\")))",
+     "calc": "sum(pick(t.rows[*].num,has(t.rows[*].kind,\"cut\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net\"))&&has(t.rows[*].name,\"commission\",\"dalali\",\"adat\",\"aadat\",\"arhat\",\"brokerage\",\"market fee\",\"market cess\",\"mandi fee\",\"mandi tax\",\"dharmada\",\"charity\",\"temple\",\"donation\",\"sample\",\"muddat\",\"ದಲಾಲಿ\",\"ಕಮಿಷನ್\",\"ಧರ್ಮ\",\"दलाली\",\"आढ़त\",\"धर्मादा\")&&not(has(t.rows[*].name,\"unload\",\"weigh\",\"hamali\",\"ಇಳಿಸು\",\"ತೂಕ\",\"ಹಮಾಲಿ\",\"तुलाई\",\"हमाली\"))))",
      "key": "bad_cuts"
     },
     {
-     "id": "r20",
+     "id": "r19",
      "label": "Bags against the total on the weighing slip (kg)",
      "field": "",
      "op": "present",
@@ -487,11 +442,11 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "round(if(count(w.bags[*].kg)>0,sum(w.bags[*].kg),w.total)-w.total,2)",
+     "calc": "round(if(count(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net\"))))>0,sum(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net\")))),w.total)-w.total,2)",
      "key": "g_bags"
     },
     {
-     "id": "r21",
+     "id": "r20",
      "label": "Total less empty bags, against net weight (kg)",
      "field": "",
      "op": "present",
@@ -503,7 +458,7 @@
      "key": "g_tare"
     },
     {
-     "id": "r22",
+     "id": "r21",
      "label": "Weighed, against paid for (kg)",
      "field": "",
      "op": "present",
@@ -515,7 +470,7 @@
      "key": "g_weight"
     },
     {
-     "id": "r23",
+     "id": "r22",
      "label": "Highest bid, against the winning rate (Rs)",
      "field": "",
      "op": "present",
@@ -523,11 +478,11 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "if(count(a.bids[*].rate)>0,max(a.bids[*].rate)-a.rate,0)",
+     "calc": "if(count(pick(t.rows[*].num,has(t.rows[*].kind,\"bid\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net\"))))>0,max(pick(t.rows[*].num,has(t.rows[*].kind,\"bid\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net\"))))-w.rate,0)",
      "key": "g_bid"
     },
     {
-     "id": "r24",
+     "id": "r23",
      "label": "Winning rate, against the rate paid (Rs per quintal)",
      "field": "",
      "op": "present",
@@ -539,7 +494,7 @@
      "key": "g_rate"
     },
     {
-     "id": "r25",
+     "id": "r24",
      "label": "Weight times rate, against the amount (Rs)",
      "field": "",
      "op": "present",
@@ -551,7 +506,7 @@
      "key": "g_amount"
     },
     {
-     "id": "r26",
+     "id": "r25",
      "label": "The cuts, against total cuts (Rs)",
      "field": "",
      "op": "present",
@@ -559,11 +514,11 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "round(sum(p.cuts[*].rs)-p.total_cuts,2)",
+     "calc": "round(sum(pick(t.rows[*].num,has(t.rows[*].kind,\"cut\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net\"))))-p.total_cuts,2)",
      "key": "g_cuts"
     },
     {
-     "id": "r27",
+     "id": "r26",
      "label": "Amount less cuts, against net paid (Rs)",
      "field": "",
      "op": "present",
@@ -575,7 +530,7 @@
      "key": "g_net"
     },
     {
-     "id": "r28",
+     "id": "r27",
      "label": "Farmer should have been paid (Rs)",
      "field": "",
      "op": "present",
@@ -587,7 +542,7 @@
      "key": "due"
     },
     {
-     "id": "r29",
+     "id": "r28",
      "label": "Read the numbers a second time",
      "field": "",
      "op": "present",
@@ -595,7 +550,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "if(abs(c2.g_bags)>0.3||abs(c2.g_net)>1,\"yes\",\"no\")",
+     "calc": "if(abs(c2.g_bags)>0.3,\"bags\",if(abs(c2.g_net)>1,\"paid\",\"no\"))",
      "key": "again"
     }
    ],
@@ -608,7 +563,7 @@
   },
   {
    "id": "s",
-   "title": "Second reading, only when a sum is wrong",
+   "title": "Read the amount paid a second time",
    "after": [
     "c2"
    ],
@@ -623,16 +578,35 @@
      "key": "net_paid",
      "kind": "num",
      "hint": "the last amount on the payment slip, what the farmer was paid after cuts"
-    },
-    {
-     "key": "amount",
-     "kind": "num",
-     "hint": "the amount on the payment slip before cuts"
     }
    ],
+   "onError": {
+    "mode": "continue",
+    "retries": 5
+   },
+   "when": {
+    "block": "c2",
+    "field": "again",
+    "op": "equals",
+    "value": "paid"
+   }
+  },
+  {
+   "id": "b",
+   "title": "Read the bags a second time",
+   "after": [
+    "c2"
+   ],
+   "type": "extract",
+   "doc": "d1",
+   "pages": {
+    "mode": "all",
+    "list": ""
+   },
+   "fields": [],
    "tables": [
     {
-     "key": "bags",
+     "key": "rows",
      "columns": [
       {
        "key": "bag",
@@ -642,7 +616,7 @@
       {
        "key": "kg",
        "kind": "num",
-       "hint": "weight in kg next to that bag number"
+       "hint": "the weight in kg printed next to that bag number"
       }
      ]
     }
@@ -655,7 +629,7 @@
     "block": "c2",
     "field": "again",
     "op": "equals",
-    "value": "yes"
+    "value": "bags"
    }
   },
   {
@@ -663,12 +637,13 @@
    "title": "The answer",
    "after": [
     "c2",
-    "s"
+    "s",
+    "b"
    ],
    "type": "check",
    "rules": [
     {
-     "id": "r30",
+     "id": "r29",
      "label": "Does a number break two sums (a likely misread)",
      "field": "",
      "op": "equals",
@@ -680,7 +655,7 @@
      "key": "doubt"
     },
     {
-     "id": "r31",
+     "id": "r30",
      "label": "Does the second reading differ from the first",
      "field": "",
      "op": "equals",
@@ -688,11 +663,11 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "c2.again==\"yes\"&&(abs(s.net_paid-p.net_paid)>1||abs(sum(s.bags[*].kg)-sum(w.bags[*].kg))>0.3)",
+     "calc": "if(c2.again==\"bags\",abs(sum(b.rows[*].kg)-(if(count(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net\"))))>0,sum(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net\")))),w.total)))>0.3||abs(c2.g_net)>1,if(c2.again==\"paid\",abs(s.net_paid-p.net_paid)>1,abs(c2.g_net)>1))",
      "key": "differ"
     },
     {
-     "id": "r32",
+     "id": "r31",
      "label": "Cuts that need a voucher or an explanation",
      "field": "",
      "op": "at_most",
@@ -700,11 +675,11 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "howmany(not(has(p.cuts[*].name,\"unload\",\"weigh\",\"hamali\",\"ಇಳಿಸು\",\"ತೂಕ\",\"ಹಮಾಲಿ\",\"तुलाई\",\"हमाली\"))&&not(has(p.cuts[*].name,\"commission\",\"dalali\",\"adat\",\"aadat\",\"arhat\",\"brokerage\",\"market fee\",\"market cess\",\"mandi fee\",\"mandi tax\",\"dharmada\",\"charity\",\"temple\",\"donation\",\"sample\",\"muddat\",\"ದಲಾಲಿ\",\"ಕಮಿಷನ್\",\"ಧರ್ಮ\",\"दलाली\",\"आढ़त\",\"धर्मादा\")))",
+     "calc": "howmany(has(t.rows[*].kind,\"cut\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net\"))&&not(has(t.rows[*].name,\"unload\",\"weigh\",\"hamali\",\"ಇಳಿಸು\",\"ತೂಕ\",\"ಹಮಾಲಿ\",\"तुलाई\",\"हमाली\"))&&not(has(t.rows[*].name,\"commission\",\"dalali\",\"adat\",\"aadat\",\"arhat\",\"brokerage\",\"market fee\",\"market cess\",\"mandi fee\",\"mandi tax\",\"dharmada\",\"charity\",\"temple\",\"donation\",\"sample\",\"muddat\",\"ದಲಾಲಿ\",\"ಕಮಿಷನ್\",\"ಧರ್ಮ\",\"दलाली\",\"आढ़त\",\"धर्मादा\")))",
      "key": "odd"
     },
     {
-     "id": "r33",
+     "id": "r32",
      "label": "Lost because the bags were added up wrongly (Rs)",
      "field": "",
      "op": "present",
@@ -716,7 +691,7 @@
      "key": "l_bags"
     },
     {
-     "id": "r34",
+     "id": "r33",
      "label": "Lost because less weight was paid for (Rs)",
      "field": "",
      "op": "present",
@@ -728,7 +703,7 @@
      "key": "l_weight"
     },
     {
-     "id": "r35",
+     "id": "r34",
      "label": "Lost because a lower rate was paid (Rs)",
      "field": "",
      "op": "present",
@@ -740,7 +715,7 @@
      "key": "l_rate"
     },
     {
-     "id": "r36",
+     "id": "r35",
      "label": "Lost because weight times rate is wrong (Rs)",
      "field": "",
      "op": "present",
@@ -752,7 +727,7 @@
      "key": "l_amount"
     },
     {
-     "id": "r37",
+     "id": "r36",
      "label": "Lost to cuts the farmer cannot be charged (Rs)",
      "field": "",
      "op": "present",
@@ -764,7 +739,7 @@
      "key": "l_cuts"
     },
     {
-     "id": "r38",
+     "id": "r37",
      "label": "Lost because the last subtraction is wrong (Rs)",
      "field": "",
      "op": "present",
@@ -776,7 +751,7 @@
      "key": "l_net"
     },
     {
-     "id": "r39",
+     "id": "r38",
      "label": "Farmer was not paid too much (Rs)",
      "field": "",
      "op": "at_most",
@@ -788,7 +763,7 @@
      "key": "over"
     },
     {
-     "id": "r40",
+     "id": "r39",
      "label": "Answer",
      "field": "",
      "op": "present",
@@ -800,7 +775,7 @@
      "key": "answer"
     },
     {
-     "id": "r41",
+     "id": "r40",
      "label": "Short paid by (Rs)",
      "field": "",
      "op": "at_most",

@@ -136,6 +136,10 @@ DEV = [
     case("D04", "By hand, Kannada labels, advance", LOOK, "Nagamma P", "Hosur Kere", "Ragi", 4250, [50, 51.5, 49, 50.5], 0.5,
          [U(4), W(4), ("Advance", 1500)], "Nandi Grains", "M. Puttaswamy", "R-007", "02/12/2026",
          [("Nandi Grains", 4250), ("Hemavathi Traders", 4210)], look=dict(lang="kn", hand=True)),
+    case("D05", "Auction slip missing", LOOK, "Hanuma Reddy", "Hosur Kere", "Maize", 2155, [51, 50.5, 49, 52], 0.5, [U(4), W(4)], "K. R. Feeds",
+         "Gowda & Sons", "A-013", "03/12/2026", [("K. R. Feeds", 2155), ("Nandi Grains", 2140)], look=dict(drop="a")),
+    case("D06", "Last subtraction wrong", SHORT, "Geeta Naik", "Hosur Kere", "Cotton", 7010, [39, 38, 40.5], 1, [U(3, 8), W(3)], "Jai Ginners",
+         "M. Puttaswamy", "C-008", "03/12/2026", [("Jai Ginners", 7010), ("Malaprabha Fibres", 6980)], pay_net=7774.45, look=dict(layout="B")),
 ]
 
 
