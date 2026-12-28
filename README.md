@@ -8,7 +8,7 @@ A farmer who sells at a Karnataka market yard goes home with three slips: weighi
 
 It is a workflow file for the [Patram Playground](https://playground.bharatgen.com/vision). No code is needed to run it. Built for the Patram Innovision Hackathon 2026, Track 1.
 
-[Two page write-up](docs/poora-daam-writeup.pdf) · [All 30 results](results/results.csv) · [Harder set](results/hard.csv)
+[Demo video, 2 min 22 s](https://youtu.be/pqnzyTuDFUA) · [Two page write-up](docs/poora-daam-writeup.pdf) · [All 30 results](results/results.csv) · [Harder set](results/hard.csv)
 
 ## Results
 
