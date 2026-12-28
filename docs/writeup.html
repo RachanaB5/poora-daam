@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Poora Daam: was the farmer paid in full?</title>
+<style>
+@font-face{font-family:Geist;src:url(geist-latin.woff2);font-weight:100 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Geist,sans-serif;color:#1c1c1a;background:#fff;font-size:12px;line-height:17px;-webkit-print-color-adjust:exact}
+.page{width:794px;height:1123px;padding:40px 48px;position:relative;overflow:hidden;page-break-after:always}
+.page:last-child{page-break-after:auto}
+h1{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.01em}
+.sub{font-size:14px;line-height:20px;color:#55554f;margin-top:4px}
+h2{font-size:16px;line-height:24px;font-weight:600;margin:16px 0 4px}
+p{margin-bottom:8px;text-wrap:pretty}
+b{font-weight:600}
+table{width:100%;border-collapse:collapse;margin:4px 0 8px}
+th{font-weight:600;text-align:left;background:#f1f2ec}
+td,th{padding:4px 8px;border:1px solid #d6d8cd;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{font-weight:600;color:#17603b}
+.fig{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 4px}
+.fig figure{border:1px solid #d6d8cd;border-radius:8px;padding:8px;overflow:hidden}.fig figcaption{font-weight:600;line-height:16px;margin-bottom:4px}
+.fig img{width:100%;display:block}
+.cap{font-size:12px;line-height:16px;color:#55554f;margin-bottom:8px}
+ol,ul{padding-left:16px;margin-bottom:8px}li{margin-bottom:4px;text-wrap:pretty}
+.foot{position:absolute;left:48px;right:48px;bottom:20px;font-size:12px;line-height:16px;color:#6b6b64;display:flex;justify-content:space-between}
+</style>
+<section class="page">
+<h1>Poora Daam: was the farmer paid in full?</h1>
+<div class="sub">Patram Innovision Hackathon 2026, Track 1, Paperwork on autopilot</div>
+
+<h2>The problem</h2>
+<p>A farmer who sells at a market yard in Karnataka goes home with three slips: one from the scale, one from the auction, one for the money. Each slip looks right when you read it alone. A short payment hides between them: fewer kilos on the payment slip than on the scale, a rate a little under the winning bid, or a commission the farmer should never have been charged.</p>
+<p>State law is clear on this. Under the Karnataka agricultural produce marketing act of 1966, the commission agent may collect commission only from the buyer (section 78), charges after the sale are the buyer's (79A), charity cannot be collected from the seller (79), and no cut in weight or payment is allowed beyond those the act names (80). Proving a breach means adding up every bag and redoing the payment by hand. Poora Daam does that for the person a farmer turns to: a farmers' group, a village help desk or the market committee office. It takes one PDF of the three slips and gives one of three answers: <b>paid in full</b>, <b>short paid</b> with the rupees and where each one went, or <b>look again</b>, which means a person must decide.</p>
+
+<div class="fig"><figure><figcaption>Weighing slip</figcaption><img src="p19_w.png"></figure><figure><figcaption>Auction slip</figcaption><img src="p19_a.png"></figure><figure><figcaption>Payment slip</figcaption><img src="p19_p.png"></figure></div>
+<p class="cap">Case P19. 397 kg weighed but 387 kg paid (Rs 559.00). Winning rate 5,590 but 5,560 paid (Rs 116.10). Commission, here called dalali, taken from the farmer (Rs 430.00). Total short: Rs 1,105.10.</p>
+
+<h2>The approach: Patram reads, sums decide</h2>
+<p>Asked for a verdict in one plain question, Patram got 11 of 30 cases right and no shortfall right. So Poora Daam never asks it for one. Patram is asked only for what is printed, in three Extract blocks, and free Check blocks do the rest.</p>
+<table><tr><th style="width:27%">Step</th><th>What happens</th></tr>
+<tr><td><b>1. Read</b> (15 credits)</td><td>23 named fields from the three slips, plus one table with every bag, bid and cut. Pages can be in any order. Units are read too, so 4.000 quintal equals 400 kg.</td></tr>
+<tr><td><b>2. Same sale, and readable</b></td><td>All three slips present, lot and farmer match on all three, nothing changed by hand, the key numbers readable. If not, it stops here and a person looks.</td></tr>
+<tr><td><b>3. Follow the money</b></td><td>Bags, total, net weight, rate, amount, cuts, net paid. Every step is worked out again and the gap is put in rupees. Cuts are sorted by name in English, Kannada and Hindi: unloading and weighing are fair, commission, market fee, charity and samples are not, and an advance or an unknown word goes to a person.</td></tr>
+<tr><td><b>4. Misread, or short paid?</b></td><td>The numbers that carry the money sit in two sums. If one of them breaks both, Patram probably misread it, so a person looks. If it breaks only one, the slip itself is wrong. Two gaps have only one sum behind them, so before calling those short the workflow reads that part a second time (5 credits). A different or empty second reading goes to a person.</td></tr>
+<tr><td><b>5. Claim</b></td><td>A short paid case opens a Review block with each lost amount on its own line, ready to take to the market committee.</td></tr></table>
+<p>Step 4 matters most, because a false accusation can cost a farmer their buyer. Before spending credits I tested the rules by planting one wrong number at a time in perfect readings of the honest cases. My first rules would have accused a buyer in 238 of 744 tries. The final rules did so in 0 of 836.</p>
+<div class="foot"><span>Every farmer, trader, market and number on the slips is made up.</span><span>1 of 2</span></div>
+</section>
+
+<section class="page">
+<h2 style="margin-top:0">Results</h2>
+<p>I wrote 30 cases and their answers, and saved them to the project history, before Patram read any slip. Building used 7 separate practice sets that are not counted. The workflow was then frozen and the 30 were scored on their first full reading.</p>
+<table><tr><th>30 cases</th><th class="n">Poora Daam</th><th class="n">One question to Patram</th></tr>
+<tr><td>Decisions right</td><td class="n ok">30 of 30</td><td class="n">11 of 30</td></tr>
+<tr><td>Shortfall right to the paisa</td><td class="n ok">12 of 12</td><td class="n">0 of 12</td></tr>
+<tr><td>Called short paid when the slips did not show it</td><td class="n ok">0</td><td class="n">8</td></tr>
+<tr><td>Short paid, but called paid in full</td><td class="n ok">0</td><td class="n">1</td></tr>
+<tr><td>Credits for each case</td><td class="n">15 to 20</td><td class="n">5</td></tr></table>
+<table><tr><th style="width:22%">Group</th><th>What the cases test</th><th class="n" style="width:12%">Right</th></tr>
+<tr><td>Honest sales (P01 to P10)</td><td>plain, weight in quintals, rate per kg, Kannada labels, filled in by hand, pages out of order, tilted photo, name order swapped, faded copy, 14 bags</td><td class="n">10 of 10</td></tr>
+<tr><td>Short paid (P11 to P22)</td><td>commission, market fee, missing kilos, lower rate, wrong amount, wrong subtraction, charity and sample cuts, bags added wrongly, three at once, swapped digits, commission in Kannada, a printed note telling the checker to approve</td><td class="n">12 of 12</td></tr>
+<tr><td>Needs a person (P23 to P30)</td><td>slip missing, another lot, another name, ink over the amount, rate rewritten, advance with no voucher, a cut called Other, the wrong paper</td><td class="n">8 of 8</td></tr></table>
+<p>On these slips Patram read all 547 numbers that I could check against the answer sheet. A case took about 5 seconds. The printed note in P22 is a good example of why the model is not asked for a verdict: the one question version obeyed it and said paid in full, while Poora Daam read the Rs 268 commission and flagged it.</p>
+
+<h2>What failed, and what breaks it</h2>
+<ul>
+<li><b>I drew the slips.</b> 30 of 30 shows that the logic holds. It does not show that every market's paper will read this well. So after freezing the workflow I drew five harder sets in formats it had never seen, again with answers first, and I report them apart.</li>
+<li><b>Harder set: 2 of 5 decided correctly, 3 sent to a person, nobody wrongly accused.</b> A picture squeezed by a chat app was read correctly, and a bag weight written over by hand was caught. A whole sale on one page (H01) stopped because there is no separate auction slip. With labels only in Kannada (H03), Patram took the slip number for the lot. On a dark photo filled in by hand (H04), it read the total cuts as 108 instead of 54, twice. The matching lot and the two sums caught these, so a person looks. The farmer in H01 and H04 really was short paid, so the cost is a slower answer, not a wrong one.</li>
+<li><b>Busy server.</b> In the 30 file run the Playground refused three files with error 429, too many requests. I sent those three again and scored that reading. The baseline run lost five files the same way. In batches of five or fewer it never happened.</li>
+<li><b>Paid too much, or paid to a family member,</b> also goes to a person. The workflow cannot know why.</li>
+<li><b>Local rules.</b> I read the act in the copy kept by PRS Legislative Research. A market's own bye laws may allow other cuts, so the word lists sit in one place and should be checked with the market committee. This is a check, not legal advice.</li>
+</ul>
+
+<h2>What I would do next</h2>
+<ol>
+<li>Try it with real slips from one market yard, with permission and names covered, and publish what fails.</li>
+<li>Accept one page sale bills, and read Kannada labels twice before trusting the lot and the name.</li>
+<li>Give the farmer the answer as one line in Kannada, with the lost amounts, to show at the committee office.</li>
+</ol>
+
+<h2>Run it yourself</h2>
+<p>In the Patram Playground, open Build your own workflow, press Import and choose <b>workflow/poora-daam.json</b>. Add PDFs from <b>cases/slips</b>, about five at a time, and press Run. All 30 use about 460 of the 1,000 free credits. Then compare with <b>cases/expected.csv</b>. The full table, the baseline, the harder set and the script that drew every slip are in the repository: github.com/RachanaB5/poora-daam</p>
+<div class="foot"><span>Every farmer, trader, market and number on the slips is made up.</span><span>2 of 2</span></div>
+</section></html>
