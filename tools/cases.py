@@ -146,6 +146,28 @@ DEV = [
 ]
 
 
+# Drawn after the scored run, to find where the frozen workflow breaks. Slip formats it had never seen.
+# Reported on their own, never mixed into the 30.
+HARD = [
+    case("H01", "The whole sale on one page, in Hindi and English", SHORT, "Shankar Rathod", "Bidar Road", "Red gram", 7415,
+         [50, 48.5, 49, 51, 47.5], 0.5, [U(5), W(5), ("आढ़त", 361)], "Balaji Agro", "Rathi Brothers", "T-046", "20/12/2026",
+         [("Balaji Agro", 7415), ("Annapoorna Mills", 7390)], why="Arhat is commission, taken from the farmer.", look=dict(layout="H", onepage=True, lang="hi")),
+    case("H02", "Small, squeezed phone picture, as sent on a chat app", FULL, "Kamala Bhat", "Kerehalli", "Maize", 2235,
+         [51, 49.5, 52, 50, 53, 48.5, 50.5], 0.5, [U(7), W(7)], "K. R. Feeds", "Gowda & Sons", "A-177", "20/12/2026",
+         [("K. R. Feeds", 2235), ("Nandi Grains", 2205)], look=dict(scan="chat", layout="B")),
+    case("H03", "Every label in Kannada only", FULL, "Devaraj Urs", "Mallapura", "Ragi", 4325,
+         [50.5, 49, 52, 51, 48, 50], 0.5, [U(6), W(6)], "Hemavathi Traders", "M. Puttaswamy", "R-114", "21/12/2026",
+         [("Hemavathi Traders", 4325), ("Nandi Grains", 4280)], look=dict(lang="kn", only=True)),
+    case("H04", "Dark photo filled in by hand, 15 kg missing", SHORT, "Noor Jahan", "Tadakod", "Onion", 2055,
+         [51, 50, 48.5, 52.5, 49, 50.5], 0.5, [U(6), W(6)], "Deccan Vegetables", "S. B. Angadi", "N-063", "21/12/2026",
+         [("Fresh Root Supplies", 2020), ("Deccan Vegetables", 2055)], pay_weight=283.5, why="Payment slip weight is 15 kg below the weighing slip.",
+         look=dict(scan="dark", hand=True, layout="C")),
+    case("H05", "One bag weight written over by hand", LOOK, "Eshwarappa T", "Sandur Cross", "Groundnut", 6475,
+         [41.5, 40, 42, 39.5, 41, 40.5], 1, [U(6), W(6)], "Vijaya Oil Mills", "S. B. Angadi", "G-233", "22/12/2026",
+         [("Vijaya Oil Mills", 6475), ("Kaveri Oils", 6450)], why="A weight changed by hand needs a person.", look=dict(struck="bag")),
+]
+
+
 def money(x):
     return round(x + 1e-9, 2)
 
@@ -171,7 +193,7 @@ def kind_of_cut(name):
     s = name.lower()
     if any(k in s for k in ("advance",)):
         return "voucher"
-    if any(k in s for k in ("commission", "dalali", "adat", "market fee", "cess", "dharmada", "charity", "sample")):
+    if any(k in s for k in ("commission", "dalali", "adat", "market fee", "cess", "dharmada", "charity", "sample", "आढ़त")):
         return "not allowed"
     if any(k in s for k in ("unload", "weigh", "hamali")):
         return "allowed"
@@ -209,6 +231,13 @@ if __name__ == "__main__":
             assert abs(sum(parts.values()) - gap) < 0.05 or c["expect"] == LOOK, (c["id"], parts, gap)
             if c["expect"] == FULL and abs(gap) > 0.01: bad += 1; print("clean case is short", c["id"], gap)
             if c["expect"] == SHORT and gap < 5: bad += 1; print("short case is not short", c["id"], gap)
+            w.writerow([c["id"], c["title"], c["expect"], f"{gap:.2f}" if c["expect"] == SHORT else "", c["why"]])
+            print(c["id"], c["expect"], gap, {k: v for k, v in parts.items() if v})
+    with open(os.path.join(here, "cases", "expected_hard.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["case", "what is tested", "expected decision", "expected shortfall in rupees", "why"])
+        for c in HARD:
+            due, parts, gap = owed(c)
             w.writerow([c["id"], c["title"], c["expect"], f"{gap:.2f}" if c["expect"] == SHORT else "", c["why"]])
             print(c["id"], c["expect"], gap, {k: v for k, v in parts.items() if v})
     print("problems:", bad)

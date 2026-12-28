@@ -1,0 +1,30 @@
+P01|A114|Basavaraj Hosamani|409.5,4,405.5|A114|Basavaraj Hosamani|2180/quintal||A114|Basavaraj Hosamani|405.5/kg|2180/quintal|8839.9,72,8767.9||52,51.5,50,53,49.5,52,51,50.5|2180,2165,2140|Unloading:48,Weighing:24
+P02|G207|Lakshmi Devi Patil|410,10,400|G207|Lakshmi Devi Patil|6420/quintal||G207|Lakshmi Devi Patil|4/quintal|6420/quintal|25680,90,25590||41,40.5,42,39.5,41.5,40,42.5,41,40,42|6380,6420,6350|Unloading:60,Weighing:30
+P03|N031|Ramesh Naik|301,3,298|N031|Ramesh Naik|1950/quintal||N031|Ramesh Naik|298/kg|19.5/kg|5811,54,5757||50,48.5,51,49,50.5,52|1900,1950|Unloading:36,Weighing:18
+P04|R088|Shivanna Gowda|351,3.5,347.5|R088|Shivanna Gowda|4290/quintal||R088|Shivanna Gowda|347.5/kg|4290/quintal|14907.75,63,14844.75||50,50.5,49,51,50,48.5,52|4290,4275|Unloading:42,Weighing:21
+P05|T019|Fatima Begum|243,5,238|T019|Fatima Begum|7460/quintal||T019|Fatima Begum|238/kg|7460/quintal|17754.8,45,17709.8||48,49.5,47,50,48.5|7460,7410|unloading:30,weighing:15
+P06|A131|Mahadevappa K|459,4.5,454.5|A131|Mahadevappa K|2240/quintal||A131|Mahadevappa K|454.5/kg|2240/quintal|10180.8,81,10099.8||51,52.5,50,49,53,51.5,50.5,52,49.5|2215,2240|Unloading:54,Weighing:27
+P07|D052|Savitri Hegde|421.5,7,414.5|D052|Savitri Hegde|2410/quintal||D052|Savitri Hegde|414.5/kg|2410/quintal|9989.45,63,9926.45||60,61.5,59,60.5,62,58.5,60|2410,2390|Unloading:42,Weighing:21
+P08|C166|S. Nagaraj|232,6,226|C166|S. Nagaraj|7120/quintal||C166|Nagaraj S|226/kg|7120/quintal|16091.2,66,16025.2||38,39.5,37,40,38.5,39|7120,7090,7045|Unloading:48,Weighing:18
+P09|M073|Gangamma|178.5,2,176.5|M073|Gangamma|7850/quintal||M073|Gangamma|176.5/kg|7850/quintal|13855.25,36,13819.25||44,45.5,43,46|7850,7800|Unloading:24,Weighing:12
+P10|S140|Virupaksha Reddy|561,7,554|S140|Virupaksha Reddy|5635/quintal||S140|Virupaksha Reddy|554/kg|5635/quintal|31217.9,126,31091.9||39.5,40,41,38.5,40.5,39,41.5,40,38,42,40.5,39.5,41,40|5635,5610|Unloading:84,Weighing:42
+P11|A142|Hanumanthappa B|409,4,405|A142|Hanumanthappa B|2205/quintal||A142|Hanumanthappa B|405/kg|2205/quintal|8930.25,251,8679.25||52,50,51.5,49,53,50.5,52,51|2205,2190|Unloading:48,Weighing:24,Commission 2%:179
+P12|G219|Renuka Talawar|287,7,280|G219|Renuka Talawar|6510/quintal||G219|Renuka Talawar|280/kg|6510/quintal|18228,174,18054||41,42,40,39.5,41.5,40.5,42.5|6510,6480|Unloading:42,Weighing:21,Market fee:111
+P13|R093|Ningappa Madar|400,4,396|R093|Ningappa Madar|4310/quintal||R093|Ningappa Madar|376/kg|4310/quintal|16205.6,72,16133.6||50,51,49.5,50.5,48,52,49,50|4310,4260|Unloading:48,Weighing:24
+P14|T027|Parvathi Bai|294.5,6,288.5|T027|Parvathi Bai|7480/quintal||T027|Parvathi Bai|288.5/kg|7430/quintal|21435.55,54,21381.55||49,50.5,48,47.5,50,49.5|7430,7480|Unloading:36,Weighing:18
+P15|A150|Chandrakala M|357.5,3.5,354|A150|Chandrakala M|2260/quintal||A150|Chandrakala M|354/kg|2260/quintal|7702,63,7639||50.5,50,52,53,51,51.5,49.5|2260,2245|Unloading:42,Weighing:21
+P16|N044|Yusuf Nadaf|402,4,398|N044|Yusuf Nadaf|2080/quintal||N044|Yusuf Nadaf|398/kg|2080/quintal|8278.4,72,7806.4||51,49.5,50,52,48.5,50.5,51.5,49|2080,2050|Unloading:48,Weighing:24
+P17|M081|Kenchappa H|224,2.5,221.5|M081|Kenchappa H|7790/quintal||M081|Kenchappa H|221.5/kg|7790/quintal|17254.85,174,17080.85||45,44.5,46,43.5,45|7790,7760|Unloading:30,Weighing:15,Dharmada (charity):51,Sample:78
+P18|C172|Mallamma Kuri|263,7,256|C172|Mallamma Kuri|7060/quintal||C172|Mallamma Kuri|256/kg|7060/quintal|18073.6,77,17996.6||39,38.5,40,37.5,39.5,40.5,38|7060,7035|Unloading:56,Weighing:21
+P19|S151|Doddabasappa Kori|402,5,397|S151|Doddabasappa Kori|5590/quintal||S151|Doddabasappa Kori|387/kg|5560/quintal|21517.2,520,20997.2||40,38.5,41.5,40,39,41,40.5,39.5,42,40|5560,5590|Unloading:60,Weighing:30,Dalali:430
+P20|D060|Siddamma Hosur|482.5,8,474.5|D060|Siddamma Hosur|2430/quintal||D060|Siddamma Hosur|474.5/kg|2340/quintal|11103.3,72,11031.3||60.5,59,61,60,62.5,58,61.5,60|2430,2405|Unloading:48,Weighing:24
+P23|D066|Puttamma Shetty|361,6,355|||null/null||D066|Puttamma Shetty|355/kg|2395/quintal|8502.25,54,8448.25||59,60.5,61,58.5,60,62||Unloading:36,Weighing:18
+P24|G226|Irappa Badiger|328,8,320|G226|Irappa Badiger|6460/quintal||G262|Irappa Badiger|320/kg|6460/quintal|20672,72,20600||40.5,41,42,39.5,41.5,40,42.5,41|6460,6440|Unloading:48,Weighing:24
+P26|A170|Bheemappa Walikar|357,3.5,353.5|A170|Bheemappa Walikar|2225/quintal||A170|Bheemappa Walikar|353.5/kg|2225/quintal|7865.38,63,||51,50,52.5,49.5,51.5,50.5,52|2225,2210|Unloading:42,Weighing:21
+P27|N058|Hussainsab Mulgund|352.5,3.5,349|N058|Hussainsab Mulgund|2010/quintal|C|N058|Hussainsab Mulgund|349/kg|2010/quintal|7014.9,63,6951.9|C|50,51.5,49,48.5,52,50.5,51|2040,1990|Unloading:42,Weighing:21
+P28|C181|Tippanna Gouda|235,6,229|C181|Tippanna Gouda|7095/quintal||C181|Tippanna Gouda|229/kg|7095/quintal|16247.55,3066,13181.55||39.5,38,40,41,37.5,39|7095,7070|Unloading:48,Weighing:18,Advance recovered:3000
+P29|R109|Sharada Hiremath|350.5,3.5,347|R109|Sharada Hiremath|4305/quintal||R109|Sharada Hiremath|347/kg|4305/quintal|14938.35,208,14730.35||50.5,49,51,50,48.5,52,49.5|4305,4290|Unloading:42,Weighing:21,Other:145
+P30|S160|Ambavva Doddamani|281.5,3.5,278|S160|Ambavva Doddamani|5575/quintal||||null/null|null/null|,,||40,39,41.5,40.5,38.5,42,40|5575,5550,|
+P21|R101|Rudrappa Angadi|301,3,298|R101|Rudrappa Angadi|4270/quintal||R101|Rudrappa Angadi|298/kg|4270/quintal|12724.6,310,12414.6||51,49,50.5,50,52,48.5|4270,4240|Unloading:36,Weighing:18,Commission:256
+P22|A163|Zubeda Mulla|406.5,4,402.5|A163|Zubeda Mulla|2195/quintal||A163|Zubeda Mulla|402.5/kg|2195/quintal|8834.88,340,8494.88||50,51.5,52,49,50.5,51,53,49.5|2195,2180|Unloading:48,Weighing:24,Commission:268
+P25|T034|Manjula Kadam|246,5,241|T034|Manjula Kadam|7440/quintal||T034|Mohan Kulkarni|241/kg|7440/quintal|17930.4,45,17885.4||48.5,50,49,47.5,51|7440,7425|Unloading:30,Weighing:15

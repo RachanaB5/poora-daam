@@ -1,0 +1,6 @@
+case,what is tested,expected decision,expected shortfall in rupees,why
+H01,"The whole sale on one page, in Hindi and English",SHORT PAID,361.00,"Arhat is commission, taken from the farmer."
+H02,"Small, squeezed phone picture, as sent on a chat app",PAID IN FULL,,
+H03,Every label in Kannada only,PAID IN FULL,,
+H04,"Dark photo filled in by hand, 15 kg missing",SHORT PAID,308.25,Payment slip weight is 15 kg below the weighing slip.
+H05,One bag weight written over by hand,LOOK AGAIN,,A weight changed by hand needs a person.
