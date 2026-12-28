@@ -1,0 +1,6 @@
+case,what is tested,expected,expected shortfall,got,got shortfall,right,what it found
+H01,"The whole sale on one page, in Hindi and English",SHORT PAID,361.00,LOOK AGAIN,,no,"one page has no separate auction slip, so its lot and farmer came back empty"
+H02,"Small, squeezed phone picture, as sent on a chat app",PAID IN FULL,,PAID IN FULL,,yes,
+H03,Every label in Kannada only,PAID IN FULL,,LOOK AGAIN,,no,the slip number was read as the lot and the agent as the farmer
+H04,"Dark photo filled in by hand, 15 kg missing",SHORT PAID,308.25,LOOK AGAIN,,no,"total cuts read as 108 instead of 54, both times; it breaks two sums"
+H05,One bag weight written over by hand,LOOK AGAIN,,LOOK AGAIN,,yes,a slip was changed by hand

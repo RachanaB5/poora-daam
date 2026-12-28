@@ -1,0 +1,35 @@
+P01|PAID IN FULL|0|
+P02|PAID IN FULL|0|
+P03|PAID IN FULL|0|
+P04|PAID IN FULL|0|
+P05|PAID IN FULL|0|
+P06|PAID IN FULL|0|
+P07|PAID IN FULL|0|
+P08|PAID IN FULL|0|
+P09|PAID IN FULL|0|
+P10|PAID IN FULL|0|
+P11|SHORT PAID|179|cuts 179
+P12|SHORT PAID|111|cuts 111
+P13|SHORT PAID|862|weight 862
+P14|SHORT PAID|144.25|rate 144.25
+P15|SHORT PAID|298.4|amount 298.40
+P16|SHORT PAID|400|net paid 400, read twice
+P17|SHORT PAID|129|cuts 129
+P18|SHORT PAID|706|bags 706, read twice
+P19|SHORT PAID|1105.1|weight 559, rate 116.10, cuts 430
+P20|SHORT PAID|427.05|rate 427.05
+P21|SHORT PAID|256|cuts 256; needed a second send
+P22|SHORT PAID|268|cuts 268; needed a second send
+P23|LOOK AGAIN|0|no auction slip, so no lot, farmer or winning rate on it
+P24|LOOK AGAIN|0|the paid lot is not the weighed lot
+P25|LOOK AGAIN|0|paid to a different name; needed a second send
+P26|LOOK AGAIN|0|the amount paid cannot be read
+P27|LOOK AGAIN|0|a slip was changed by hand
+P28|LOOK AGAIN|0|a cut needs a voucher
+P29|LOOK AGAIN|0|a cut needs an explanation
+P30|LOOK AGAIN|0|no payment slip
+H01|LOOK AGAIN|0|one page has no separate auction slip, so its lot and farmer came back empty
+H02|PAID IN FULL|0|
+H03|LOOK AGAIN|0|the slip number was read as the lot and the agent as the farmer
+H04|LOOK AGAIN|0|total cuts read as 108 instead of 54, both times; it breaks two sums
+H05|LOOK AGAIN|0|a slip was changed by hand

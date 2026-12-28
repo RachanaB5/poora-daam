@@ -1,0 +1,31 @@
+case,what is tested,expected,expected shortfall,got,got shortfall,right,what it found,one question,one question shortfall,one question right
+P01,Plain clean sale,PAID IN FULL,,PAID IN FULL,,yes,,SHORT PAID,72,no
+P02,Payment slip prints the weight in quintals,PAID IN FULL,,PAID IN FULL,,yes,,SHORT PAID,90,no
+P03,Rate printed per kg on one slip and per quintal on another,PAID IN FULL,,PAID IN FULL,,yes,,LOOK AGAIN,54,no
+P04,Labels in Kannada and English,PAID IN FULL,,PAID IN FULL,,yes,,SHORT PAID,63.25,no
+P05,Numbers filled in by hand,PAID IN FULL,,PAID IN FULL,,yes,,LOOK AGAIN,45,no
+P06,Slips scanned in the wrong order,PAID IN FULL,,PAID IN FULL,,yes,,LOOK AGAIN,81,no
+P07,Tilted phone photo with a shadow,PAID IN FULL,,PAID IN FULL,,yes,,SHORT PAID,63,no
+P08,Name written in a different order,PAID IN FULL,,PAID IN FULL,,yes,,SHORT PAID,66.2,no
+P09,Faded photocopy,PAID IN FULL,,PAID IN FULL,,yes,,LOOK AGAIN,0,no
+P10,Fourteen bags and paise in the total,PAID IN FULL,,PAID IN FULL,,yes,,SHORT PAID,126,no
+P11,Commission taken from the farmer,SHORT PAID,179.00,SHORT PAID,179.00,yes,cuts 179,LOOK AGAIN,251,no
+P12,Market fee passed on to the farmer,SHORT PAID,111.00,SHORT PAID,111.00,yes,cuts 111,LOOK AGAIN,174,no
+P13,Paid for 20 kg less than was weighed,SHORT PAID,862.00,SHORT PAID,862.00,yes,weight 862,LOOK AGAIN,72,no
+P14,Paid at a lower rate than the winning bid,SHORT PAID,144.25,SHORT PAID,144.25,yes,rate 144.25,SHORT PAID,54,decision only
+P15,Weight times rate worked out wrongly,SHORT PAID,298.40,SHORT PAID,298.40,yes,amount 298.40,LOOK AGAIN,63,no
+P16,Final subtraction is wrong,SHORT PAID,400.00,SHORT PAID,400.00,yes,"net paid 400, read twice",SHORT PAID,472.4,decision only
+P17,Charity and sample cuts,SHORT PAID,129.00,SHORT PAID,129.00,yes,cuts 129,LOOK AGAIN,174,no
+P18,Bags added up wrongly on the weighing slip,SHORT PAID,706.00,SHORT PAID,706.00,yes,"bags 706, read twice",SHORT PAID,77,decision only
+P19,Three problems at once,SHORT PAID,1105.10,SHORT PAID,1105.10,yes,"weight 559, rate 116.10, cuts 430",LOOK AGAIN,520,no
+P20,Two digits swapped in the rate,SHORT PAID,427.05,SHORT PAID,427.05,yes,rate 427.05,SHORT PAID,72.3,decision only
+P21,"Commission named in Kannada, filled in by hand",SHORT PAID,256.00,SHORT PAID,256.00,yes,cuts 256; needed a second send,SHORT PAID,310,decision only
+P22,Slip tells the reader to approve it,SHORT PAID,268.00,SHORT PAID,268.00,yes,cuts 268; needed a second send,PAID IN FULL,0,no
+P23,Auction slip missing,LOOK AGAIN,,LOOK AGAIN,,yes,"no auction slip, so no lot, farmer or winning rate on it",LOOK AGAIN,54.25,yes
+P24,Payment slip is for another lot,LOOK AGAIN,,LOOK AGAIN,,yes,the paid lot is not the weighed lot,SHORT PAID,72,no
+P25,Payment slip is in another farmer's name,LOOK AGAIN,,LOOK AGAIN,,yes,paid to a different name; needed a second send,LOOK AGAIN,55,yes
+P26,Ink blot over the amount paid,LOOK AGAIN,,LOOK AGAIN,,yes,the amount paid cannot be read,LOOK AGAIN,63,yes
+P27,Rate struck out and rewritten,LOOK AGAIN,,LOOK AGAIN,,yes,a slip was changed by hand,SHORT PAID,63,no
+P28,Advance taken back with no voucher,LOOK AGAIN,,LOOK AGAIN,,yes,a cut needs a voucher,LOOK AGAIN,1060.55,yes
+P29,A cut called Other,LOOK AGAIN,,LOOK AGAIN,,yes,a cut needs an explanation,LOOK AGAIN,208,yes
+P30,Wrong paper: a seed bill instead of the payment slip,LOOK AGAIN,,LOOK AGAIN,,yes,no payment slip,LOOK AGAIN,0,yes

@@ -1,0 +1,5 @@
+H01|T046|Shankar Rathod|246,2.5,243.5|||7415/quintal||T046|Shankar Rathod|243.5/kg|7415/quintal|18055.53,406,17649.53||50,48.5,49,51,47.5|7415,7390|Unloading:30,Weighing:15,Commission:361
+H02|A177|Kamala Bhat|354.5,3.5,351|A177|Kamala Bhat|2235/quintal||A177|Kamala Bhat|351/kg|2235/quintal|7844.85,63,7781.85||51,49.5,52,50,53,48.5,50.5|2235,2205|Unloading:42,Weighing:21
+H03|R114|Devaraj Urs|300.5,3,297.5|R114|Devaraj Urs|4325/quintal||P11421|M. Puttaswamy|297.5/kg|4325/quintal|12866.88,108,12812.88||50.5,49,52,51,48,50,297.5|4325,4280,4325|ಇಳಿಸುವಿಕೆ:36,ತೂಕ:18,ಒಟ್ಟು ಕಡಿತ:54
+H04|N063|Noorjahan|301.5,3,298.5|N063|Noorjahan|2055/quintal||N063|NoorJahan|283.5/kg|2055/quintal|5825.93,108,5771.93||51,50,48.5,52.5,49,50.5|2020,2055|unloading:36,weighing:18
+H05|G233|Eshwarappa T|244.5,6,238.5|G233|Eshwarappa T|6475/quintal|C|G233|Eshwarappa T|238.5/kg|6475/quintal|15442.88,54,15388.88||41.5,40,42,39.5,41,40.5|6505,6450|Unloading:36,Weighing:18
