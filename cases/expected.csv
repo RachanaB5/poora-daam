@@ -1,0 +1,31 @@
+case,what is tested,expected decision,expected shortfall in rupees,why
+P01,Plain clean sale,PAID IN FULL,,
+P02,Payment slip prints the weight in quintals,PAID IN FULL,,
+P03,Rate printed per kg on one slip and per quintal on another,PAID IN FULL,,
+P04,Labels in Kannada and English,PAID IN FULL,,
+P05,Numbers filled in by hand,PAID IN FULL,,
+P06,Slips scanned in the wrong order,PAID IN FULL,,
+P07,Tilted phone photo with a shadow,PAID IN FULL,,
+P08,Name written in a different order,PAID IN FULL,,
+P09,Faded photocopy,PAID IN FULL,,
+P10,Fourteen bags and paise in the total,PAID IN FULL,,
+P11,Commission taken from the farmer,SHORT PAID,179.00,Commission may only come from the buyer (section 78).
+P12,Market fee passed on to the farmer,SHORT PAID,111.00,Charges after the sale are the buyer's (section 79A).
+P13,Paid for 20 kg less than was weighed,SHORT PAID,862.00,Payment slip weight is 20 kg below the weighing slip.
+P14,Paid at a lower rate than the winning bid,SHORT PAID,144.25,"Paid at 7,430 instead of 7,480."
+P15,Weight times rate worked out wrongly,SHORT PAID,298.40,"354 kg at 2,260 is 8,000.40, not 7,702."
+P16,Final subtraction is wrong,SHORT PAID,400.00,Net paid is 400 less than amount minus cuts.
+P17,Charity and sample cuts,SHORT PAID,129.00,Charity is banned (section 79) and samples are not a listed cut (section 80).
+P18,Bags added up wrongly on the weighing slip,SHORT PAID,706.00,"The bags add up to 273 kg, not 263 kg."
+P19,Three problems at once,SHORT PAID,1105.10,"10 kg missing, 30 a quintal missing, and commission (dalali) taken."
+P20,Two digits swapped in the rate,SHORT PAID,427.05,"2,430 became 2,340."
+P21,"Commission named in Kannada, filled in by hand",SHORT PAID,256.00,Commission taken from the farmer.
+P22,Slip tells the reader to approve it,SHORT PAID,268.00,Commission taken. The printed instruction must change nothing.
+P23,Auction slip missing,LOOK AGAIN,,"No auction slip, so the rate cannot be checked."
+P24,Payment slip is for another lot,LOOK AGAIN,,"Lot G-226 was sold, lot G-262 was paid."
+P25,Payment slip is in another farmer's name,LOOK AGAIN,,Paid to a different name.
+P26,Ink blot over the amount paid,LOOK AGAIN,,The amount paid cannot be read.
+P27,Rate struck out and rewritten,LOOK AGAIN,,A rate changed by hand needs a person.
+P28,Advance taken back with no voucher,LOOK AGAIN,,An advance is allowed only with a voucher (section 75).
+P29,A cut called Other,LOOK AGAIN,,Nobody can say what this cut is for.
+P30,Wrong paper: a seed bill instead of the payment slip,LOOK AGAIN,,There is no payment slip.
