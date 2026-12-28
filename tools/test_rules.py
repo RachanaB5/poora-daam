@@ -26,7 +26,8 @@ def reading(c):
     if k.get("rate_unit") == "kg": env["p"].update(rate=p["p_rate"] / 100, rate_unit="kg")
     if k.get("drop") == "a": bids = []; env["w"].update(bid_title=None, bid_lot=None, bid_farmer=None, rate=None, rate_unit=None)
     if k.get("wrong"): cuts = []; env["p"] = {x: None for x in env["p"]}
-    env["t"] = dict(rows=bags + bids + cuts)
+    noise = [dict(kind="text", name=x, num=None) for x in ("Date", "Lot no.", "Farmer", "Commission agent", "Rate")] + [dict(kind="text", name="Net weight", num=p["p_weight"]), dict(kind="cut", name="Total cuts", num=p["p_cuts"])]
+    env["t"] = dict(rows=bags + bids + (noise if cuts else []) + cuts)  # Patram sometimes lists extra rows
     return env
 
 
@@ -77,7 +78,7 @@ if __name__ == "__main__":
         if c["expect"] != FULL: continue
         base = reading(c)
         spots = [("w", k) for k in ("total", "tare", "net", "rate")] + [("p", k) for k in ("weight", "rate", "amount", "total_cuts", "net_paid")]
-        spots += [("t", "rows", i, "num") for i in range(len(base["t"]["rows"]))]
+        spots += [("t", "rows", i, "num") for i, x in enumerate(base["t"]["rows"]) if x["num"] and x["name"] not in ("Net weight", "Total cuts")]
         for s in spots:
             for f in (lambda x: x + 10, lambda x: x - 10, lambda x: x * 10, lambda x: x * 1.09):
                 e = copy.deepcopy(base); t = e[s[0]]

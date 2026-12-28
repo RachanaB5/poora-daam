@@ -69,14 +69,16 @@ PAY = extract("p", "Read the payment slip", ["d1"], [
 ])
 
 ROWS = extract("t", "Read every bag, bid and cut", ["d1"], [], [dict(key="rows", columns=[
-    f("kind", "str", "one word: bag (a bag and its weight, on the weighing slip), bid (a bidder and a bid, on the auction slip) or cut (one row of the cuts table on the payment slip). List every row of all three tables"),
+    f("kind", "str", "one word: bag (a bag and its weight, on the weighing slip), bid (a bidder and a bid, on the auction slip) or cut (one row of the Cuts table on the payment slip, rupees taken off the farmer's money). Leave out everything else"),
     f("name", "str", "the bag number, the bidder, or the name of the cut as printed, such as Unloading, Weighing, Commission, Market fee, Advance or Other"),
     f("num", "num", "the kg of that bag, the bid, or the rupees of that cut. Leave out totals"),
 ])])
 
 have = lambda x: f"count({x})>0"
 KIND = dict(bag='has(t.rows[*].kind,"bag")', bid='has(t.rows[*].kind,"bid")', cut='not(has(t.rows[*].kind,"bag","bid"))')
-is_ = lambda k: f'{KIND[k]}&&not(has(t.rows[*].name,"total","empty","net ","ಒಟ್ಟು","कुल"))'
+NOT_ROWS = '"total","empty","net ","weight","rate","amount","lot no","date","farmer","buyer","agent","crop","ಒಟ್ಟು","कुल"'
+SKIP = dict(bag=f'&&not(has(t.rows[*].name,"total","empty","net "))', bid="", cut=f"&&not(has(t.rows[*].name,{NOT_ROWS}))")
+is_ = lambda k: f"{KIND[k]}&&t.rows[*].num>0{SKIP[k]}"
 num = lambda k, more="": f"pick(t.rows[*].num,{is_(k)}{more})"
 # The first four letters of a name, skipping an initial, must be somewhere in the other name.
 key4 = lambda x: f'if(mid({x},2,1)=="."||mid({x},2,1)==" ",mid({x},4,4),mid({x},1,4))'

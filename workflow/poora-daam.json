@@ -199,7 +199,7 @@
       {
        "key": "kind",
        "kind": "str",
-       "hint": "one word: bag (a bag and its weight, on the weighing slip), bid (a bidder and a bid, on the auction slip) or cut (one row of the cuts table on the payment slip). List every row of all three tables"
+       "hint": "one word: bag (a bag and its weight, on the weighing slip), bid (a bidder and a bid, on the auction slip) or cut (one row of the Cuts table on the payment slip, rupees taken off the farmer's money). Leave out everything else"
       },
       {
        "key": "name",
@@ -394,7 +394,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "round(if(count(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"ಒಟ್ಟು\",\"कुल\"))))>0,sum(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"ಒಟ್ಟು\",\"कुल\")))),w.total)-if(count(w.tare)>0,w.tare,0),2)",
+     "calc": "round(if(count(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&t.rows[*].num>0&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \"))))>0,sum(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&t.rows[*].num>0&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \")))),w.total)-if(count(w.tare)>0,w.tare,0),2)",
      "key": "kg"
     },
     {
@@ -442,7 +442,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "sum(pick(t.rows[*].num,not(has(t.rows[*].kind,\"bag\",\"bid\"))&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"ಒಟ್ಟು\",\"कुल\"))&&has(t.rows[*].name,\"unload\",\"weigh\",\"hamali\",\"ಇಳಿಸು\",\"ತೂಕ\",\"ಹಮಾಲಿ\",\"तुलाई\",\"हमाली\")))",
+     "calc": "sum(pick(t.rows[*].num,not(has(t.rows[*].kind,\"bag\",\"bid\"))&&t.rows[*].num>0&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"weight\",\"rate\",\"amount\",\"lot no\",\"date\",\"farmer\",\"buyer\",\"agent\",\"crop\",\"ಒಟ್ಟು\",\"कुल\"))&&has(t.rows[*].name,\"unload\",\"weigh\",\"hamali\",\"ಇಳಿಸು\",\"ತೂಕ\",\"ಹಮಾಲಿ\",\"तुलाई\",\"हमाली\")))",
      "key": "fair_cuts"
     },
     {
@@ -454,7 +454,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "sum(pick(t.rows[*].num,not(has(t.rows[*].kind,\"bag\",\"bid\"))&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"ಒಟ್ಟು\",\"कुल\"))&&has(t.rows[*].name,\"commission\",\"dalali\",\"adat\",\"aadat\",\"arhat\",\"brokerage\",\"market fee\",\"market cess\",\"mandi fee\",\"mandi tax\",\"dharmada\",\"charity\",\"temple\",\"donation\",\"sample\",\"muddat\",\"ದಲಾಲಿ\",\"ಕಮಿಷನ್\",\"ಧರ್ಮ\",\"दलाली\",\"आढ़त\",\"धर्मादा\")&&not(has(t.rows[*].name,\"unload\",\"weigh\",\"hamali\",\"ಇಳಿಸು\",\"ತೂಕ\",\"ಹಮಾಲಿ\",\"तुलाई\",\"हमाली\"))))",
+     "calc": "sum(pick(t.rows[*].num,not(has(t.rows[*].kind,\"bag\",\"bid\"))&&t.rows[*].num>0&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"weight\",\"rate\",\"amount\",\"lot no\",\"date\",\"farmer\",\"buyer\",\"agent\",\"crop\",\"ಒಟ್ಟು\",\"कुल\"))&&has(t.rows[*].name,\"commission\",\"dalali\",\"adat\",\"aadat\",\"arhat\",\"brokerage\",\"market fee\",\"market cess\",\"mandi fee\",\"mandi tax\",\"dharmada\",\"charity\",\"temple\",\"donation\",\"sample\",\"muddat\",\"ದಲಾಲಿ\",\"ಕಮಿಷನ್\",\"ಧರ್ಮ\",\"दलाली\",\"आढ़त\",\"धर्मादा\")&&not(has(t.rows[*].name,\"unload\",\"weigh\",\"hamali\",\"ಇಳಿಸು\",\"ತೂಕ\",\"ಹಮಾಲಿ\",\"तुलाई\",\"हमाली\"))))",
      "key": "bad_cuts"
     },
     {
@@ -466,7 +466,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "round(if(count(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"ಒಟ್ಟು\",\"कुल\"))))>0,sum(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"ಒಟ್ಟು\",\"कुल\")))),w.total)-w.total,2)",
+     "calc": "round(if(count(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&t.rows[*].num>0&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \"))))>0,sum(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&t.rows[*].num>0&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \")))),w.total)-w.total,2)",
      "key": "g_bags"
     },
     {
@@ -502,7 +502,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "if(count(pick(t.rows[*].num,has(t.rows[*].kind,\"bid\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"ಒಟ್ಟು\",\"कुल\"))))>0,max(pick(t.rows[*].num,has(t.rows[*].kind,\"bid\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"ಒಟ್ಟು\",\"कुल\"))))-w.rate,0)",
+     "calc": "if(count(pick(t.rows[*].num,has(t.rows[*].kind,\"bid\")&&t.rows[*].num>0))>0,max(pick(t.rows[*].num,has(t.rows[*].kind,\"bid\")&&t.rows[*].num>0))-w.rate,0)",
      "key": "g_bid"
     },
     {
@@ -538,7 +538,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "round(sum(pick(t.rows[*].num,not(has(t.rows[*].kind,\"bag\",\"bid\"))&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"ಒಟ್ಟು\",\"कुल\"))))-p.total_cuts,2)",
+     "calc": "round(sum(pick(t.rows[*].num,not(has(t.rows[*].kind,\"bag\",\"bid\"))&&t.rows[*].num>0&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"weight\",\"rate\",\"amount\",\"lot no\",\"date\",\"farmer\",\"buyer\",\"agent\",\"crop\",\"ಒಟ್ಟು\",\"कुल\"))))-p.total_cuts,2)",
      "key": "g_cuts"
     },
     {
@@ -697,7 +697,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "if(c2.again==\"bags\",howmany(abs(sum(b.rows[*].kg)-(if(count(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"ಒಟ್ಟು\",\"कुल\"))))>0,sum(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"ಒಟ್ಟು\",\"कुल\")))),w.total)))<=0.3)<1||abs(c2.g_net)>1,if(c2.again==\"paid\",howmany(abs(s.net_paid-p.net_paid)<=1,abs(s.amount-p.amount)<=1,abs(s.total_cuts-p.total_cuts)<=1)<3,abs(c2.g_net)>1))",
+     "calc": "if(c2.again==\"bags\",howmany(abs(sum(b.rows[*].kg)-(if(count(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&t.rows[*].num>0&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \"))))>0,sum(pick(t.rows[*].num,has(t.rows[*].kind,\"bag\")&&t.rows[*].num>0&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \")))),w.total)))<=0.3)<1||abs(c2.g_net)>1,if(c2.again==\"paid\",howmany(abs(s.net_paid-p.net_paid)<=1,abs(s.amount-p.amount)<=1,abs(s.total_cuts-p.total_cuts)<=1)<3,abs(c2.g_net)>1))",
      "key": "differ"
     },
     {
@@ -709,7 +709,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "howmany(not(has(t.rows[*].kind,\"bag\",\"bid\"))&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"ಒಟ್ಟು\",\"कुल\"))&&not(has(t.rows[*].name,\"unload\",\"weigh\",\"hamali\",\"ಇಳಿಸು\",\"ತೂಕ\",\"ಹಮಾಲಿ\",\"तुलाई\",\"हमाली\"))&&not(has(t.rows[*].name,\"commission\",\"dalali\",\"adat\",\"aadat\",\"arhat\",\"brokerage\",\"market fee\",\"market cess\",\"mandi fee\",\"mandi tax\",\"dharmada\",\"charity\",\"temple\",\"donation\",\"sample\",\"muddat\",\"ದಲಾಲಿ\",\"ಕಮಿಷನ್\",\"ಧರ್ಮ\",\"दलाली\",\"आढ़त\",\"धर्मादा\")))",
+     "calc": "howmany(not(has(t.rows[*].kind,\"bag\",\"bid\"))&&t.rows[*].num>0&&not(has(t.rows[*].name,\"total\",\"empty\",\"net \",\"weight\",\"rate\",\"amount\",\"lot no\",\"date\",\"farmer\",\"buyer\",\"agent\",\"crop\",\"ಒಟ್ಟು\",\"कुल\"))&&not(has(t.rows[*].name,\"unload\",\"weigh\",\"hamali\",\"ಇಳಿಸು\",\"ತೂಕ\",\"ಹಮಾಲಿ\",\"तुलाई\",\"हमाली\"))&&not(has(t.rows[*].name,\"commission\",\"dalali\",\"adat\",\"aadat\",\"arhat\",\"brokerage\",\"market fee\",\"market cess\",\"mandi fee\",\"mandi tax\",\"dharmada\",\"charity\",\"temple\",\"donation\",\"sample\",\"muddat\",\"ದಲಾಲಿ\",\"ಕಮಿಷನ್\",\"ಧರ್ಮ\",\"दलाली\",\"आढ़त\",\"धर्मादा\")))",
      "key": "odd"
     },
     {
